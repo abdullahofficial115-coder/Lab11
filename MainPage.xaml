@@ -7,7 +7,7 @@
             <Image Source="keyboard.png" WidthRequest="72" HeightRequest="96" />
             <Label Text="Peruzal" HorizontalOptions="Center" TextColor="Gray" />
             <Entry x:Name="Username" Placeholder="Username" MaxLength="50" TextColor="Black" />
-            <Entry x:Name="Password" Placeholder="Password" MaxLength="50" IsPassword="True" TextColor="Black" />
+            <Entry x:Name="Password" ClearButtonVisibility="WhileEditing" Placeholder="Password" MaxLength="50" IsPassword="True" TextColor="Black" />
             <Grid ColumnDefinitions="*,*" ColumnSpacing="2">
                 <Button Text="Login" BackgroundColor="Orange" TextColor="White" Clicked="Login_Clicked" />
                 <Button Grid.Column="1" Text="Register" BackgroundColor="Gray" TextColor="White"
