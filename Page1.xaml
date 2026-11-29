@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Lab10"
+             x:Class="Lab10.Page1" Title="Home" BackgroundColor="White">
+    <Grid RowDefinitions="120,*" RowSpacing="10">
+        <CollectionView x:Name="Categories" SelectionMode="Single"
+                        SelectionChanged="CategoryChanged">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Horizontal" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:BookCata">
+                    <Grid Padding="5" WidthRequest="90" RowDefinitions="70,35">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal" />
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#FF9800" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Border WidthRequest="60" HeightRequest="60" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 30" HorizontalOptions="Center">
+                            <Image Source="{Binding ImageUrl}" Aspect="AspectFill" />
+                        </Border>
+                        <Label Grid.Row="1" Text="{Binding cataTitle}" FontAttributes="Italic"
+                               TextColor="Black" VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <ListView Grid.Row="1" x:Name="Books" HasUnevenRows="True" SelectionMode="Single"
+                  ItemSelected="BookSelected">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="local:Book">
+                    <ViewCell>
+                        <VerticalStackLayout Padding="4" HorizontalOptions="Center" Spacing="2">
+                            <Image Source="{Binding ImageUrl}" HeightRequest="60" WidthRequest="60" />
+                            <Label Text="{Binding Price, StringFormat='{0} SR'}" HorizontalOptions="Center"
+                                   TextColor="#E61C1C" />
+                            <Label Text="{Binding Title}" HorizontalTextAlignment="Center" TextColor="Black" />
+                            <Image Source="cart.png" HeightRequest="40" WidthRequest="80" />
+                        </VerticalStackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+</ContentPage>

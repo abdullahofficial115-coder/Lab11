@@ -1,0 +1,7 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pubxml.user
+Resources/Raw/sqlserver.local.txt
